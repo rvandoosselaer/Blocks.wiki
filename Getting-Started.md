@@ -58,6 +58,8 @@ The above code generates the mesh of the chunk and attaches it to the rootnode.
 
 > Don't forget to add a light to the scene!
 
+![](https://imgur.com/wFPiuZ9)
+
 **full source code:**
 ```
 public class BlockTest extends SimpleApplication {
@@ -86,69 +88,5 @@ public class BlockTest extends SimpleApplication {
         rootNode.addLight(new DirectionalLight(new Vector3f(-0.1f, -1f, -0.1f).normalizeLocal(), new ColorRGBA(2f, 2f, 2f, 1f)));
     }
     
-}
-```
-
-## Let's draw a block, the better way
-Ideally we don't want the hassle of managing the chunks ourselves. The `BlocksManager` can take care of this for us. When adding or removing a block, the BlocksManager will calculate the chunk where the block belongs to. Afterwards the chunk can be fetched from the BlocksManager.
-
-```
-BlocksConfig.initialize(assetManager);
-
-blocksManager = new BlocksManager();
-blocksManager.initialize();
-
-BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
-Block grass = blockRegistry.get(Block.GRASS);
-blocksManager.addBlock(new Vec3i(0, 0, 0), grass);
-
-blocksManager.update();
-
-Vec3i chunkLocation = BlocksManager.getChunkLocation(new Vector3f(0, 0, 0));
-Chunk chunk = blocksManager.getChunk(chunkLocation);
-rootNode.attachChild(chunk.getNode());
-```
-
-The above code initializes the the Blocks framework, creates a BlocksManager and initializes it. The grass block is added at to the chunk that contains the (0, 0, 0) location.
-The BlocksManager is updated to trigger the loading, generation and mesh construction process.
-The chunk that contains the block is retrieved from the BlocksManager and added to the scenegraph.
-
-**full source code:**
-```
-public class BlockTest extends SimpleApplication {
-
-    private BlocksManager blocksManager;
-
-    public static void main(String[] args) {
-        BlockTest blockTest = new BlockTest();
-        blockTest.start();
-    }
-
-    @Override
-    public void simpleInitApp() {
-        BlocksConfig.initialize(assetManager);
-
-        blocksManager = new BlocksManager();
-        blocksManager.initialize();
-
-        BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
-        Block grass = blockRegistry.get(Block.GRASS);
-        blocksManager.addBlock(new Vec3i(0, 0, 0), grass);
-
-        blocksManager.update();
-
-        Vec3i chunkLocation = BlocksManager.getChunkLocation(new Vector3f(0, 0, 0));
-        Chunk chunk = blocksManager.getChunk(chunkLocation);
-        rootNode.attachChild(chunk.getNode());
-
-        rootNode.addLight(new AmbientLight(new ColorRGBA(0.2f, 0.2f, 0.2f, 1f)));
-        rootNode.addLight(new DirectionalLight(new Vector3f(-0.1f, -1f, -0.1f).normalizeLocal(), new ColorRGBA(2f, 2f, 2f, 1f)));
-    }
-
-    @Override
-    public void destroy() {
-        super.destroy();
-        blocksManager.cleanup();
-    }
 }
 ```
