@@ -11,7 +11,6 @@ The library is available on [jcenter](https://bintray.com/bintray/jcenter) and c
 
 Gradle dependency snippet:
 ```
-
 compile 'com.rvandoosselaer:blocks:1.0.0'
 ```
 
@@ -56,7 +55,7 @@ rootNode.attachChild(chunk.getNode());
 
 The above code generates the mesh of the chunk and attaches it to the rootnode. 
 
-> Don't forget to add a light to the scene!
+> ⚠️ Don't forget to add a light to the scene!
 
 ![](https://imgur.com/download/wFPiuZ9)
 
