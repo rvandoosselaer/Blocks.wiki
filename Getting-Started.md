@@ -58,3 +58,33 @@ The above code generates the mesh of the chunk and attaches it to the rootnode.
 
 > Don't forget to add a light to the scene!
 
+**full source code:**
+```
+public class BlockTest extends SimpleApplication {
+
+    public static void main(String[] args) {
+        BlockTest blockTest = new BlockTest();
+        blockTest.start();
+    }
+
+    @Override
+    public void simpleInitApp() {
+        BlocksConfig.initialize(assetManager);
+
+        Chunk chunk = Chunk.createAt(new Vec3i(0, 0, 0));
+
+        BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
+        Block grass = blockRegistry.get(Block.GRASS);
+        chunk.addBlock(0, 0 ,0, grass);
+
+        MeshGenerationStrategy meshGenerator = BlocksConfig.getInstance().getMeshGenerationStrategy();
+        chunk.createNode(meshGenerator);
+
+        rootNode.attachChild(chunk.getNode());
+
+        rootNode.addLight(new AmbientLight(new ColorRGBA(0.2f, 0.2f, 0.2f, 1f)));
+        rootNode.addLight(new DirectionalLight(new Vector3f(-0.1f, -1f, -0.1f).normalizeLocal(), new ColorRGBA(2f, 2f, 2f, 1f)));
+    }
+    
+}
+```
