@@ -7,7 +7,7 @@ The Blocks framework tries to facilitate this process as much as possible.
 
 ## Let's draw a block!
 
-1. Retrieve Blocks
+### 1. Retrieve Blocks
 The library is available on [jcenter](https://bintray.com/bintray/jcenter) and can be included in your build tool.
 
 Gradle dependency snippet:
@@ -25,14 +25,14 @@ Maven dependency snippet:
 </dependency>
 ```
 
-2. Initialize Blocks
+### 2. Initialize Blocks
 Before we can use Blocks, we should initialize it first. This can be done with a single line of code:
 
 ```
 BlocksConfig.initialize(assetManager);
 ```
 
-3. Add a block
+### 3. Add a block
 As said before, blocks are arranged in chunks. The default size of a chunk is 32x32x32 blocks. So let's create a chunk and add a block to it.
 
 ```
@@ -45,7 +45,7 @@ chunk.addBlock(0, 0, 0, grass);
 
 The above code creates an empty Chunk at the center (0, 0, 0) coordinate. The grass block is retrieved from the `BlockRegistry` and placed in the chunk at 0, 0, 0.
 
-4. Generate the node of the chunk and render it
+### 4. Generate the node of the chunk and render it
 Now that we have block in the chunk, we can generate the mesh of the chunk.
 
 ```
