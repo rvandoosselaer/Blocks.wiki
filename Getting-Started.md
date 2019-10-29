@@ -58,7 +58,7 @@ The above code generates the mesh of the chunk and attaches it to the rootnode.
 
 > Don't forget to add a light to the scene!
 
-![](https://imgur.com/wFPiuZ9)
+![](https://imgur.com/download/wFPiuZ9)
 
 **full source code:**
 ```
