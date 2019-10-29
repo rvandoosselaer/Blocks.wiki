@@ -5,4 +5,57 @@ A chunk is a manner of bundling a number of adjacent blocks together. Then, base
 
 The Blocks framework tries to facilitate this process as much as possible.
 
-A `Block` is the basic building element of Blocks. A block has different parameters, but the most important are `Shape` and `Type`. The Shape specifies the form or outline of the block, while the Type specifies the look and feel of the block. For example, a grass block has a cube shape and a grassy look.
+## Let's draw a block!
+
+1. Retrieve Blocks
+The library is available on [jcenter](https://bintray.com/bintray/jcenter) and can be included in your build tool.
+
+Gradle dependency snippet:
+```
+
+compile 'com.rvandoosselaer:blocks:1.0.0'
+```
+
+Maven dependency snippet:
+```
+<dependency>
+  <groupId>com.rvandoosselaer</groupId>
+  <artifactId>blocks</artifactId>
+  <version>1.0.0</version>
+</dependency>
+```
+
+2. Initialize Blocks
+Before we can use Blocks, we should initialize it first. This can be done with a single line of code:
+
+```
+BlocksConfig.initialize(assetManager);
+```
+
+3. Add a block
+As said before, blocks are arranged in chunks. The default size of a chunk is 32x32x32 blocks. So let's create a chunk and add a block to it.
+
+```
+Chunk chunk = Chunk.createAt(new Vec3i(0, 0, 0));
+
+BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
+Block grass = blockRegistry.get(Block.GRASS);
+chunk.addBlock(0, 0, 0, grass);
+```
+
+The above code creates an empty Chunk at the center (0, 0, 0) coordinate. The grass block is retrieved from the `BlockRegistry` and placed in the chunk at 0, 0, 0.
+
+4. Generate the node of the chunk and render it
+Now that we have block in the chunk, we can generate the mesh of the chunk.
+
+```
+MeshGenerationStrategy meshGenerator = BlocksConfig.getInstance().getMeshGenerationStrategy();
+chunk.createNode(meshGenerator);
+
+rootNode.attachChild(chunk.getNode());
+```
+
+The above code generates the mesh of the chunk and attaches it to the rootnode. 
+
+> Don't forget to add a light to the scene!
+
