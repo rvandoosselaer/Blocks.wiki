@@ -16,4 +16,6 @@ chunk.removeBlock(0, 0, 0);
 
 When creating a chunk, the location of the chunk is a mandatory parameter. A chunk of default size at location (1, 0, 1) will have its center in the scene at (48, 16, 48). The scene or world location of a chunk can be fetched with the `getWorldLocation()` method.
 
+When the node of the chunk is generated, the node is already positioned at the correct location in the scene.
+
 See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/Chunk.html)
