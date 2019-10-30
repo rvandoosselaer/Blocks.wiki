@@ -39,4 +39,6 @@ A chunk can be retrieved from the cache of the BlocksManager by using the `getCh
 
 The BlocksManager will first try to load the requested chunk using the `ChunkRepository`. When this is not successful, or there isn't a ChunkRepository set, the BlocksManager will try to generate the chunk using the `ChunkGenerator`. When this also fails, an empty chunk will be created. The requested chunk is placed in the cache and can be retrieved using the getChunk() method.
 
+> 💡 classes can register a `MeshGenerationListener` to the BlocksManager, to get notified when the mesh of a chunk is updated.
+
 See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlocksManager.html)
