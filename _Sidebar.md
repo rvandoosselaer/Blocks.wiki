@@ -7,6 +7,6 @@
 * [BlocksConfig](BlocksConfig)
 * [BlocksManager](BlocksManager)
 * [Pager](Pager)
-  * [ChunkPager](ChunkPager)
-  * [PhysicalChunkPager](PhysicalChunkPager)
+  * [ChunkPager](Pager#ChunkPager)
+  * [PhysicsChunkPager](Pager#PhysicsChunkPager)
 * [Theming](Theming)
