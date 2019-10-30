@@ -14,6 +14,8 @@ BlocksManager blocksManager = BlocksManager.builder()
         .build();
 ```
 
+BlocksManager settings:
+
 | Parameter | Description | Default value |
 | --- | --- | --- |
 | cacheSize | The size of the internal chunk cache. | Based on the size of the chunk grid. For the default chunk grid size of (9, 5, 9) the size of cache will be 405. |
@@ -23,6 +25,13 @@ BlocksManager blocksManager = BlocksManager.builder()
 | chunkRepository | The repository implementation to use for loading and storing chunks. | |
 | chunkGenerator | The implementation to use for generating the block data of chunks. | |
 | storeInterval | The interval in milliseconds when updated chunks are stored using the chunkRepository. | 10000 | 
+
+The BlocksManager needs to be initialized before it can be used and should always be cleaned up to properly shutdown the worker thread pools. When using the BlocksManager, the `update()` method should be called at regular intervals. It is a good practice to handle the lifecycle of the BlocksManager in the `BlocksManagerState` so the jMonkeyEngine state manager takes care of the lifecycle.
+
+```
+BlocksManagerState blocksManagerState = new BlocksManagerState(blocksManager);
+stateManager.attach(blocksManagerState);
+```
 
 ## Chunk management
 
