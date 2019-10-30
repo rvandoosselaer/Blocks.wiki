@@ -1,18 +1,128 @@
-information about a block
+A `Block` is the basic building element of Blocks. The parameters specify the shape of the block, the look and feel and even the interactions with the physics engine.
+
+See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/Block.html)
+
+## Paramaters
+
+The following parameters can be set on a block:
+
+* **Name:** the name or id of the Block. The name is used for registering and retrieving the Block from the `BlockRegistry`.
+* **Shape:** the name or id of the shape of the Block. The shape specifies the form or outline. See the [Shape](#Shape) section for more information.
+* **Type:** the name or id of the type of the Block. The type specifies the look and feel of the block. See the [Type](#Type) section for more information.
+* **usingMultipleImages:** a flag indicating if the shape of the block should use multiple images in the texture. When enabled, the Shape should take care of proper UV mapping.
+* **Transparent:** a flag indicating if the block is transparent.
+* **Solid:** A flag indicating if the block should be part of the collision mesh of the chunk.
+
+## API
+
+Creating a block:
+
+```
+Block grassBlock = Block.builder()
+                .name("grass")
+                .shape("cube")
+                .type("grass")
+                .usingMultipleImages(true)
+                .transparent(false)
+                .solid(true)
+                .build();
+```
+
+## BlockRegistry
+
+A block should be reused, and there should only be **one** instance of a block available at any time. Eg.if you want to place 2 grass blocks next to each other, the same grass block instance should be used.
+
+To keep track of all the different block instances, the `BlockRegistry` is used. When initialising the Blocks framework (see [Getting started](Getting-Started)) the BlockRegistry is created and filled with the default blocks.
+
+The BlockRegistry can be retrieved from the `BlocksConfig` instance:
+
+```
+BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
+```
+
+Registering and retrieving blocks from the BlockRegistry is done with the name of the block:
+
+```
+blockRegistry.register(grassBlock);
+Block dirtBlock = blockRegistry.get("dirt");
+```
+
+See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlockRegistry.html)
+
+## Default blocks
+
+An overview of the available blocks when initialising Blocks:
+
+| Shape | Name |
+| --- | --- |
+| cube | dirt |
+| cube | grass |
+| cube | oak |
+| cube | sand |
+| cube | stone |
+| cube | stonebrick |
+| cube | water |
+| cube | water-still |
+| double-slab | double-dirt-slab |
+| double-slab | double-grass-slab |
+| double-slab | double-oak-slab |
+| double-slab | double-sand-slab |
+| double-slab | double-stone-slab |
+| double-slab | double-stonebrick-slab |
+| pyramid | stonebrick-merlon |
+| slab | dirt-slab |
+| slab | grass-slab |
+| slab | oak-slab |
+| slab | sand-slab |
+| slab | stone-slab |
+| slab | stonebrick-slab |
+| stair-back | stone-stair-back |
+| stair-front | stone-stair-front |
+| stair-left | stone-stair-left |
+| stair-right | stone-stair-right |
+| wedge-back | stonebrick-wedge-back |
+| wedge-front | stonebrick-wedge-front |
+| wedge-left | stonebrick-wedge-left |
+| wedge-right | stonebrick-wedge-right |
 
 ## Type
 
-mlqksjf lsj sqldmkfj mlq fmqlskdjf .
+The type of the block defines how the block should look like. Same as with the blocks, types should be reused.
 
-mlqskdf l kqsdjf. mlkqdfj.
+To keep track of all the different type instances, the `TypeRegistry` is used. When initialising the Blocks framework the TypeRegistry is created and filled with the default block types.
 
-qskdfj m fqlkmsjdf lmqkjd sf
+When registering a block type, the TypeRegistry will create a new material instance from the material file and load the appropriate textures in the material.
 
- sqdlkfj sql lmi fqlsdjf 
+The TypeRegistry can be retrieved from the `BlocksConfig` instance:
 
-qsdfkomj qlmsdfjk qsmlfj 
+```
+TypeRegistry typeRegistry = BlocksConfig.getInstance().getTypeRegistry();
+```
 
-pdf mlkqjsdf lqmksjdf 
+Registering and retrieving types from the TypeRegistry is done with the name of the type and the associated material:
+
+```
+typeRegistry.register("grass", "Blocks/Materials/default-block.j3m");
+Material grassMaterial = typeRegistry.get("grass");
+```
+
+> 💡 For creating new types, or changing textures see [Theming](Theming)
+
+See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
+
+## Default types
+An overview of the available types when initialising Blocks:
+
+| type |
+| --- |
+| dirt |
+| grass |
+| oak |
+| sand |
+| stone |
+| stonebrick |
+| water |
+| water-still |
 
 ## Shape
 
