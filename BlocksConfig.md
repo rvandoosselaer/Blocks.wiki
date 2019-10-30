@@ -4,7 +4,7 @@ When Blocks is used, it should be properly setup using:
 
 ```
 BlocksConfig.initialize(assetManager);
-``
+```
 
 When making changes to the configuration, it's best to do this as soon as possible after the initialisation.
 
