@@ -51,7 +51,7 @@ See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer
 
 ## Default blocks
 
-An overview of the available blocks when initialising Blocks:
+An overview of the available blocks:
 
 | Shape | Name |
 | --- | --- |
@@ -111,7 +111,7 @@ Material grassMaterial = typeRegistry.get("grass");
 See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
 
 ## Default types
-An overview of the available types when initialising Blocks:
+An overview of the available types:
 
 | type |
 | --- |
@@ -126,16 +126,21 @@ An overview of the available types when initialising Blocks:
 
 ## Shape
 
-dlmsfkjqlsmdjf 
-qmdlfkj qmsdlfkj
+The shape of the block defines the form or outline of the block. Same as with the blocks and types, shapes should be reused.
 
-qsdflkjqsdfljqsmdlfj qsdf
+To keep track of all the different shape instances, the `ShapeRegistry` is used. When initialising the Blocks framework the ShapeRegistry is created and filled with the default block shapes.
 
-qdlskfjqmlkjflmqsjkdflm qdsf
-mqkjds
+The ShapeRegistry can be retrieved from the `BlocksConfig` instance:
 
-qsdflkj qsdmlfjk
+```
+ShapeRegistry shapeRegistry = BlocksConfig.getInstance().getShapeRegistry();
+```
 
-qsdlfjqlsmd fqlmsd f
+Registering and retrieving shapes from the ShapeRegistry is done with the name of the shape and the associated shape implementation:
 
-qdsmflkj qdsflkj mqsdlfj
+```
+shapeRegistry.register("cube", new Cube());
+Shape cubeShape = shapeRegistry.get("cube");
+```
+
+See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
