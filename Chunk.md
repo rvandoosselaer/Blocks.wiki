@@ -10,7 +10,7 @@ Block grassBlock = chunk.getBlock(0, 0, 0);
 chunk.removeBlock(0, 0, 0);
 ```
 
-> 💡 When the structure of the chunks changes, when blocks are added or removed, the update() method of the chunk should be called!
+> 💡 When the structure of the chunks changes, when blocks are added or removed, the update() method on the chunk should be called!
 
 ## Location and world location
 
