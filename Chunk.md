@@ -1,5 +1,7 @@
 A chunk is a way of organising and structuring blocks. The default size of a chunk is 32x32x32 and thus holds 32.768 blocks.
 
+The size of chunk can be changed using the [BlocksConfig](BlocksConfig) object.
+
 ## Adding and removing blocks
 
 Blocks can be added, removed and fetched from a chunk. The first block of a default size chunk is at (0, 0, 0) and the last block of a default size chunk is at (31, 31, 31).
