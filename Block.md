@@ -53,41 +53,41 @@ See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer
 
 An overview of the available blocks:
 
-| Shape | Name |
-| --- | --- |
-| cube | dirt |
-| cube | grass |
-| cube | oak |
-| cube | sand |
-| cube | stone |
-| cube | stonebrick |
-| cube | water |
-| cube | water-still |
-| double-slab | double-dirt-slab |
-| double-slab | double-grass-slab |
-| double-slab | double-oak-slab |
-| double-slab | double-sand-slab |
-| double-slab | double-stone-slab |
-| double-slab | double-stonebrick-slab |
-| pyramid | stonebrick-merlon |
-| slab | dirt-slab |
-| slab | grass-slab |
-| slab | oak-slab |
-| slab | sand-slab |
-| slab | stone-slab |
-| slab | stonebrick-slab |
-| stair-back | stone-stair-back |
-| stair-front | stone-stair-front |
-| stair-left | stone-stair-left |
-| stair-right | stone-stair-right |
-| wedge-back | stonebrick-wedge-back |
-| wedge-front | stonebrick-wedge-front |
-| wedge-left | stonebrick-wedge-left |
-| wedge-right | stonebrick-wedge-right |
+| Name | Shape | Type |
+| --- | --- | --- |
+| dirt | cube | dirt |
+| grass | cube | grass |
+| oak | cube | oak |
+| sand | cube | sand |
+| stone | cube | stone |
+| stonebrick | cube | stonebrick |
+| water | cube | water |
+| water-still | cube | water-still |
+| double-dirt-slab | double-slab | dirt |
+| double-grass-slab | double-slab | grass |
+| double-oak-slab | double-slab | oak |
+| double-sand-slab | double-slab | sand |
+| double-stone-slab | double-slab | stone |
+| double-stonebrick-slab | double-slab | stonebrick |
+| stonebrick-merlon | pyramid | stonebrick |
+| dirt-slab | slab | dirt |
+| grass-slab | slab | grass |
+| oak-slab | slab | oak |
+| sand-slab | slab | sand |
+| stone-slab | slab | stone |
+| stonebrick-slab | slab | stonebrick |
+| stone-stair-back | stair-back | stone |
+| stone-stair-front | stair-front | stone |
+| stone-stair-left | stair-left | stone |
+| stone-stair-right | stair-right | stone |
+| stonebrick-wedge-back | wedge-back | stonebrick |
+| stonebrick-wedge-front | wedge-front | stonebrick |
+| stonebrick-wedge-left | wedge-left | stonebrick |
+| stonebrick-wedge-right | wedge-right | stonebrick |
 
 ## Shape
 
-The shape of the block defines the form or outline of the block. Same as with the blocks and types, shapes should be reused.
+The shape of the block defines the form or outline of the block. Same as with the blocks, shapes should be reused.
 
 To keep track of all the different shape instances, the `ShapeRegistry` is used. When initialising the Blocks framework the ShapeRegistry is created and filled with the default block shapes.
 
@@ -125,7 +125,7 @@ An overview of the available shapes:
 
 ## Type
 
-The type of the block defines how the block should look like. Same as with the blocks, types should be reused.
+The type of the block defines how the block should look like. Same as with the blocks and shapes, types should be reused.
 
 To keep track of all the different type instances, the `TypeRegistry` is used. When initialising the Blocks framework the TypeRegistry is created and filled with the default block types.
 
