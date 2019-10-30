@@ -85,6 +85,44 @@ An overview of the available blocks:
 | wedge-left | stonebrick-wedge-left |
 | wedge-right | stonebrick-wedge-right |
 
+## Shape
+
+The shape of the block defines the form or outline of the block. Same as with the blocks and types, shapes should be reused.
+
+To keep track of all the different shape instances, the `ShapeRegistry` is used. When initialising the Blocks framework the ShapeRegistry is created and filled with the default block shapes.
+
+The ShapeRegistry can be retrieved from the `BlocksConfig` instance:
+
+```
+ShapeRegistry shapeRegistry = BlocksConfig.getInstance().getShapeRegistry();
+```
+
+Registering and retrieving shapes from the ShapeRegistry is done with the name of the shape and the associated shape implementation:
+
+```
+shapeRegistry.register("cube", new Cube());
+Shape cubeShape = shapeRegistry.get("cube");
+```
+
+See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
+
+## Default shapes
+An overview of the available shapes:
+| Shape |
+| --- |
+| cube |
+| double-slab |
+| pyramid |
+| slab |
+| stair-back |
+| stair-front |
+| stair-left |
+| stair-right |
+| wedge-back |
+| wedge-front |
+| wedge-left |
+| wedge-right |
+
 ## Type
 
 The type of the block defines how the block should look like. Same as with the blocks, types should be reused.
@@ -123,24 +161,3 @@ An overview of the available types:
 | stonebrick |
 | water |
 | water-still |
-
-## Shape
-
-The shape of the block defines the form or outline of the block. Same as with the blocks and types, shapes should be reused.
-
-To keep track of all the different shape instances, the `ShapeRegistry` is used. When initialising the Blocks framework the ShapeRegistry is created and filled with the default block shapes.
-
-The ShapeRegistry can be retrieved from the `BlocksConfig` instance:
-
-```
-ShapeRegistry shapeRegistry = BlocksConfig.getInstance().getShapeRegistry();
-```
-
-Registering and retrieving shapes from the ShapeRegistry is done with the name of the shape and the associated shape implementation:
-
-```
-shapeRegistry.register("cube", new Cube());
-Shape cubeShape = shapeRegistry.get("cube");
-```
-
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
