@@ -22,6 +22,6 @@ BlocksManager blocksManager = BlocksManager.builder()
 | chunkGenerationPoolSize | The size of the thread pool for chunk generation. Set to 0 to disable multithreading. | 0 |
 | chunkRepository | The repository implementation to use for loading and storing chunks. | |
 | chunkGenerator | The implementation to use for generating the block data of chunks. | |
-| storeInterval | The interval in milliseconds when updated chunks are stored using the chunkRepository. | | 
+| storeInterval | The interval in milliseconds when updated chunks are stored using the chunkRepository. | 10000 | 
 
 See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlocksManager.html)
