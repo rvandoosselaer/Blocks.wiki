@@ -11,16 +11,16 @@ The next step is to create a theme, and set it on the `TypeRegistry`. When creat
 ```
 BlocksTheme myNewTheme = BlocksTheme.builder()
                 .name("My awesome theme")
-                .path("/Users/rvandoosselaer/.blocks/my-awesome-theme/")
+                .path("/my-awesome-theme/")
                 .build();
 
 TypeRegistry typeRegistry = BlocksConfig.getInstance().getTypeRegistry();
 typeRegistry.setTheme(myNewTheme);
 ```
 
-> ❗️ Make sure the asset manager can access the folder where the textures are located!
+> ❗️ Make sure the asset manager can access the path where the textures are located!
 
-The textures that are loaded into the material are retrieved from the name of the type used when registering. In this case, we want to change the textures of the `grass` type. The TypeRegistry will try to load the following 3 textures from the given theme path:
+The textures that are loaded into the material are retrieved from the name of the type used when registering the type to the TypeRegistry. In this case, we want to change the textures of the `grass` type. The TypeRegistry will try to load the following 3 textures from the given theme path:
 * grass.png (diffuse image)
 * grass-normal.png (normal map image)
 * grass-parallax.png (displacement or parallax map image)
@@ -36,3 +36,46 @@ grass.png
 ```
 
 When the chunk is rendered, the new textures will be used.
+
+![](https://i.imgur.com/SLHv9SS.png)
+
+---
+
+**Full source code:**
+```
+public class BlocksThemeTest extends SimpleApplication {
+
+    public static void main(String[] args) {
+        BlocksThemeTest blocksThemeTest = new BlocksThemeTest();
+        blocksThemeTest.start();
+    }
+
+    @Override
+    public void simpleInitApp() {
+        BlocksConfig.initialize(assetManager);
+
+        assetManager.registerLocator("/Users/rvandoosselaer/.blocks", FileLocator.class);
+
+        BlocksTheme myNewTheme = BlocksTheme.builder()
+                .name("My awesome theme")
+                .path("/my-awesome-theme/")
+                .build();
+
+        TypeRegistry typeRegistry = BlocksConfig.getInstance().getTypeRegistry();
+        typeRegistry.setTheme(myNewTheme);
+
+        BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
+
+        Chunk chunk = Chunk.createAt(new Vec3i());
+        chunk.addBlock(0, 0, 0, blockRegistry.get("grass"));
+
+        chunk.createNode(BlocksConfig.getInstance().getMeshGenerationStrategy());
+
+        rootNode.attachChild(chunk.getNode());
+
+        rootNode.addLight(new AmbientLight(new ColorRGBA(0.2f, 0.2f, 0.2f, 1.0f)));
+        rootNode.addLight(new DirectionalLight(new Vector3f(-0.1f, -1f, -0.1f).normalizeLocal(), ColorRGBA.White));
+    }
+
+}
+```
