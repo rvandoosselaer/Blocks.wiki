@@ -44,7 +44,7 @@ chunk.addBlock(0, 0, 0, grass);
 The above code creates an empty Chunk at the center (0, 0, 0) coordinate. The grass block is retrieved from the `BlockRegistry` and placed in the chunk at 0, 0, 0.
 
 ### 3. Generate the node of the chunk and render it
-Now that we have block in the chunk, we can generate the mesh of the chunk.
+Now that we have placed a block in the chunk, we can generate the mesh of the chunk and render it.
 
 ```
 MeshGenerationStrategy meshGenerator = BlocksConfig.getInstance().getMeshGenerationStrategy();
@@ -58,6 +58,12 @@ The above code generates the mesh of the chunk and attaches it to the rootnode.
 > ⚠️ Don't forget to add a light to the scene!
 
 ![](https://imgur.com/download/wFPiuZ9)
+
+Congratulations, you just created and showed your first block to the world! 
+In most use cases however, you don't want to the hassle of managing the blocks and chunks yourself. Or doing calculations to know in what chunk a block resides.
+Blocks can take care of this process for you. See the [BlocksManager](BlocksManager) and [Pager](Pager) pages for more information.
+
+***
 
 **full source code:**
 ```
