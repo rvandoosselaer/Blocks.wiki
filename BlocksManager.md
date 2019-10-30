@@ -24,4 +24,10 @@ BlocksManager blocksManager = BlocksManager.builder()
 | chunkGenerator | The implementation to use for generating the block data of chunks. | |
 | storeInterval | The interval in milliseconds when updated chunks are stored using the chunkRepository. | 10000 | 
 
+## Chunk management
+
+A chunk can be retrieved from the cache of the BlocksManager by using the `getChunk()` method. When the chunk isn't available in the cache, it can be requested with the `requestChunk()` method. 
+
+The BlocksManager will first try to load the requested chunk using the `ChunkRepository`. When this is not successful, or there isn't a ChunkRepository set, the BlocksManager will try to generate the chunk using the `ChunkGenerator`. When this also fails, an empty chunk will be created. The requested chunk is placed in the cache and can be retrieved using the getChunk() method.
+
 See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlocksManager.html)
