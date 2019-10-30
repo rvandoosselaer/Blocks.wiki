@@ -107,7 +107,9 @@ Shape cubeShape = shapeRegistry.get("cube");
 See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
 
 ## Default shapes
+
 An overview of the available shapes:
+
 | Shape |
 | --- |
 | cube |
