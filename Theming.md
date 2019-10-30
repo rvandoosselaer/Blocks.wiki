@@ -4,9 +4,9 @@ As an example we'll be changing the default grass texture with this one:
 
 ![](https://i.imgur.com/tGinqY0.png)
 
-> 💡 When using the `Cube` shape, you can use 3 images in the texture. The top, side and bottom images are all in the same texture file.
+> 💡 When using the `Cube` shape, you can use 3 images in the texture. The top, side and bottom images are all in the same texture file. The UV mapping is done so the top part of the texture is used for the top face of the cube, the middle part of the texture is used for the front, left, right and back faces of the cube, the bottom part of the texture is used for the bottom face of the cube.
 
-The next step is to create a theme, and pass it on to the `TypeRegistry`. When creating a theme, give it a name and the folder where the textures are located.
+The next step is to create a theme, and set it on the `TypeRegistry`. When creating a theme, give it a name and the folder where the textures are located.
 
 ```
 BlocksTheme myNewTheme = BlocksTheme.builder()
