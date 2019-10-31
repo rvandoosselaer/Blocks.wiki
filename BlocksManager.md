@@ -24,7 +24,7 @@ BlocksManager settings:
 | chunkGenerationPoolSize | The size of the thread pool for chunk generation. Set to 0 to disable multithreading. | 0 |
 | chunkRepository | The repository implementation to use for loading and storing chunks. | |
 | chunkGenerator | The implementation to use for generating the block data of chunks. | |
-| storeInterval | The interval in milliseconds when updated chunks are stored using the chunkRepository. | 10000 | 
+| storeInterval | The interval in milliseconds between chunk save operations for chunks with adapted data. Set to -1 to disable. | -1 | 
 
 The BlocksManager needs to be initialized before it can be used and should always be cleaned up to properly shutdown the worker thread pools. When using the BlocksManager, the `update()` method should be called at regular intervals. It is a good practice to handle the lifecycle of the BlocksManager in the `BlocksManagerState` so the jMonkeyEngine state manager takes care of the lifecycle.
 
