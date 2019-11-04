@@ -47,7 +47,7 @@ The above code creates an empty Chunk at the center (0, 0, 0) coordinate. The gr
 Now that we have placed a block in the chunk, we can generate the mesh of the chunk and render it.
 
 ```
-MeshGenerationStrategy meshGenerator = BlocksConfig.getInstance().getMeshGenerationStrategy();
+ChunkMeshGenerator meshGenerator = BlocksConfig.getInstance().getChunkMeshGenerator();
 chunk.createNode(meshGenerator);
 
 rootNode.attachChild(chunk.getNode());
@@ -83,7 +83,7 @@ public class BlockTest extends SimpleApplication {
         Block grass = blockRegistry.get(Block.GRASS);
         chunk.addBlock(0, 0 ,0, grass);
 
-        MeshGenerationStrategy meshGenerator = BlocksConfig.getInstance().getMeshGenerationStrategy();
+        ChunkMeshGenerator meshGenerator = BlocksConfig.getInstance().getChunkMeshGenerator();
         chunk.createNode(meshGenerator);
 
         rootNode.attachChild(chunk.getNode());
