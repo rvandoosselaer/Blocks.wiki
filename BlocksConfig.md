@@ -19,6 +19,6 @@ When making changes to the configuration, it's best to do this as soon as possib
 | shapeRegistry | The block shapes registry | |
 | blockRegistry | The block registry | |
 | typeRegistry | The block types registry | |
-| meshGenerationStrategy | The chunk mesh generator | `FacesMeshGenerator`|
+| chunkMeshGenerator | The chunk mesh generator | `FacesMeshGenerator`|
 
 See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlocksConfig.html)
