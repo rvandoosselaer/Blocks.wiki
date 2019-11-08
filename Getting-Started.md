@@ -26,7 +26,7 @@ Gradle example:
 ```
 repositories {
     maven {
-        url  "https://dl.bintray.com/remyvd/rvandoosselaer" 
+        url  'https://dl.bintray.com/remyvd/rvandoosselaer' 
     }
 }
 
