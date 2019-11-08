@@ -7,20 +7,32 @@ The Blocks framework tries to facilitate this process as much as possible.
 
 ## Let's draw a block
 
-The library is available on [jcenter](https://bintray.com/bintray/jcenter) and can be included in your build tool.
+The library is available on [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) and can be included in your build tool.
 
-Gradle dependency snippet:
-```
-compile 'com.rvandoosselaer:blocks:1.0.0'
-```
+**Step 1.** Add the repository `https://dl.bintray.com/remyvd/rvandoosselaer` to the list of repositories.
 
-Maven dependency snippet:
+**Step 2.** Add the dependency information:
+
+* group: `com.rvandoosselaer`
+* artifact: `blocks`
+* version: `1.0.0`
+
+Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) pages for available versions.
+
+**Step 3.** That's it!
+
+Gradle example:
+
 ```
-<dependency>
-  <groupId>com.rvandoosselaer</groupId>
-  <artifactId>blocks</artifactId>
-  <version>1.0.0</version>
-</dependency>
+repositories {
+    maven {
+        url  "https://dl.bintray.com/remyvd/rvandoosselaer" 
+    }
+}
+
+dependencies {
+    compile 'com.rvandoosselaer:blocks:1.0.0'
+}
 ```
 
 ### 1. Initialize Blocks
