@@ -73,7 +73,7 @@ The above code generates the mesh of the chunk and attaches it to the rootnode.
 
 Congratulations, you just created and showed your first block to the world!
 
-> 💡 In most use cases however, you don't want to the hassle of managing the blocks and chunks yourself. Or doing calculations to know in what chunk a block resides.
+> 💡 In most use cases however, you don't want the hassle of managing the blocks and chunks yourself. Or doing calculations to know in what chunk a block resides.
 > Blocks can take care of this process for you. See the examples and [BlocksManager](BlocksManager) and [Pager](Pager) pages for more information.
 
 **full source code:**
