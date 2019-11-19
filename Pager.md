@@ -1,6 +1,6 @@
 Using the Pager base class, Blocks has the ability to load and unload chunks around the player using a 3D grid. Blocks has 2 implementations of the Pager class. One for handling the meshes in the scene graph ([ChunkPager](#ChunkPager)) and one for handling the collision meshes in a physics space ([PhysicsChunkPager](#PhysicsChunkPager)).
 
-The size of the grids for the scene graph and the physics space is set in the `BlocksConfig` object:
+The size of the grids that the Pager will use is set in the `BlocksConfig` object:
 
 ```
 BlocksConfig.getInstance().setGridSize(new Vec3i(5, 5, 5));
