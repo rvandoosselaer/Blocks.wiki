@@ -26,7 +26,7 @@ BlocksManager settings:
 | chunkGenerator | The implementation to use for generating the block data of chunks. | |
 | storeInterval | The interval in milliseconds between chunk save operations for chunks with adapted data. Set to -1 to disable. | -1 | 
 
-The BlocksManager needs to be initialized before it can be used and should always be cleaned up to properly shutdown the worker thread pools. When using the BlocksManager, the `update()` method should be called at regular intervals. It is a good practice to handle the lifecycle of the BlocksManager in the `BlocksManagerState` so the jMonkeyEngine state manager takes care of the lifecycle.
+The BlocksManager needs to be initialized before it can be used and should always be cleaned up to properly shutdown the worker thread pools. When using the BlocksManager, the `update()` method should be called at regular intervals. It is a good practice to handle the lifecycle of the BlocksManager in the `BlocksManagerState` so the jMonkeyEngine state manager takes care of the lifecycle for you.
 
 ```
 BlocksManagerState blocksManagerState = new BlocksManagerState(blocksManager);
@@ -39,6 +39,6 @@ A chunk can be retrieved from the cache of the BlocksManager by using the `getCh
 
 The BlocksManager will first try to load the requested chunk using the `ChunkRepository`. When this is not successful, or there isn't a ChunkRepository set, the BlocksManager will try to generate the chunk using the `ChunkGenerator`. When this also fails, an empty chunk will be created. The requested chunk is placed in the cache and can be retrieved using the getChunk() method.
 
-> 💡 classes can register a `MeshGenerationListener` to the BlocksManager, to get notified when the mesh of a chunk is updated.
+> 💡 classes can register a `BlocksManagerListener` to the BlocksManager, to get notified when a chunk is available for retrieval.
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlocksManager.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/BlocksManager.html)
