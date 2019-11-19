@@ -20,4 +20,4 @@ When creating a chunk, the location of the chunk is a mandatory parameter. A chu
 
 When the node of the chunk is generated, the node is already positioned at the correct location in the scene.
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/Chunk.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/Chunk.html)
