@@ -1,6 +1,6 @@
 A `Block` is the basic building element of Blocks. The parameters specify the shape of the block, the look and feel and even the interactions with the physics engine.
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/Block.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/Block.html)
 
 ## Paramaters
 
@@ -47,7 +47,7 @@ blockRegistry.register(grassBlock);
 Block dirtBlock = blockRegistry.get("dirt");
 ```
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlockRegistry.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/BlockRegistry.html)
 
 ## Default blocks
 
@@ -104,7 +104,7 @@ shapeRegistry.register("cube", new Cube());
 Shape cubeShape = shapeRegistry.get("cube");
 ```
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
 
 ## Default shapes
 
@@ -148,7 +148,7 @@ Material grassMaterial = typeRegistry.get("grass");
 
 > 💡 For creating new types, or changing textures see [Theming](Theming)
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
 
 ## Default types
 An overview of the available types:
