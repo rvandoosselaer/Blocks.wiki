@@ -21,4 +21,4 @@ When making changes to the configuration, it's best to do this as soon as possib
 | typeRegistry | The block types registry | |
 | chunkMeshGenerator | The chunk mesh generator | `FacesMeshGenerator`|
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/javadoc/com/rvandoosselaer/blocks/BlocksConfig.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/BlocksConfig.html)
