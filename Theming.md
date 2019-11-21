@@ -22,10 +22,14 @@ typeRegistry.setTheme(myNewTheme);
 
 The textures that are loaded into the material are retrieved from the name of the type used when registering the type to the TypeRegistry. In this case, we want to change the textures of the `grass` type. The TypeRegistry will try to load the following 3 textures from the given theme path:
 * grass.png (diffuse image)
-* grass-normal.png (normal map image)
-* grass-parallax.png (displacement or parallax map image)
+* grass-normal.png (optional normal map image)
+* grass-parallax.png (optional displacement or parallax map image)
+
+> 💡 When creating a new theme, it is not necessary to supply textures for all available types. When a texture for a type can not be found in your theme, the default texture will be used. This way you can easily overwrite one or more textures of a block.
 
 The `normal` and `parallax` textures are optional.
+
+> ❗️ Make sure that the name of the type complies with the filename of the texture. The name of all available types can be found as constants in the `TypeIds` interface. E.g. the filenames of the textures for the type `TypeIds.PALM_TREE_PLANKS` with name 'palm_tree_planks' should be: `palm_tree_planks.png`, `palm_tree_planks-normal.png` and `palm_tree_planks-parallax.png`. If the filenames don't match the TypeRegistry will not be able to load the textures.
 
 Place the new textures of the block in the folder of the theme:
 
@@ -38,6 +42,8 @@ grass.png
 When the chunk is rendered, the new textures will be used.
 
 ![](https://i.imgur.com/SLHv9SS.png)
+
+> 💡 When you notice that a block still has the default texture, it will probably mean that the TypeRegistry couldn't locate the supplied texture. Check the log of the application for more clues as a warning is written to the log for all textures that couldn't be located.
 
 ---
 
