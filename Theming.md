@@ -8,7 +8,7 @@ As an example we'll be changing the default grass texture with this one:
 
 The next step is to create a theme, and set it on the `TypeRegistry`. When creating a theme, give it a name and the folder where the textures are located.
 
-```
+```java
 BlocksTheme myNewTheme = BlocksTheme.builder()
                 .name("My awesome theme")
                 .path("/my-awesome-theme/")
@@ -33,7 +33,7 @@ The `normal` and `parallax` textures are optional.
 
 Place the new textures of the block in the folder of the theme:
 
-```
+```bash
 $ cd /Users/rvandoosselaer/.blocks/my-awesome-theme
 $ ls -l
 grass.png
@@ -48,7 +48,7 @@ When the chunk is rendered, the new textures will be used.
 ---
 
 **Full source code:**
-```
+```java
 public class BlocksThemeTest extends SimpleApplication {
 
     public static void main(String[] args) {
