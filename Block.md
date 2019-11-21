@@ -17,7 +17,7 @@ The following parameters can be set on a block:
 
 Creating a block:
 
-```
+```java
 Block grassBlock = Block.builder()
                 .name("grass")
                 .shape("cube")
@@ -36,20 +36,20 @@ To keep track of all the different block instances, the `BlockRegistry` is used.
 
 The BlockRegistry can be retrieved from the `BlocksConfig` instance:
 
-```
+```java
 BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
 ```
 
 Registering and retrieving blocks from the BlockRegistry is done with the name of the block:
 
-```
+```java
 blockRegistry.register(grassBlock);
 Block dirtBlock = blockRegistry.get("dirt");
 ```
 
 All keys of the default available blocks are available as constants in the `BlockIds` interface. It's best practice to use these constants to retrieve the blocks from the registry instead of using the name.
 
-```
+```java
 Block oakLog = blockRegistry.get(BlockIds.OAK_LOG);
 Block grassBlock = blockRegistry.get(BlockIds.GRASS);
 ```
@@ -72,20 +72,20 @@ To keep track of all the different shape instances, the `ShapeRegistry` is used.
 
 The ShapeRegistry can be retrieved from the `BlocksConfig` instance:
 
-```
+```java
 ShapeRegistry shapeRegistry = BlocksConfig.getInstance().getShapeRegistry();
 ```
 
 Registering and retrieving shapes from the ShapeRegistry is done with the name of the shape and the associated shape implementation:
 
-```
+```java
 shapeRegistry.register("cube", new Cube());
 Shape cubeShape = shapeRegistry.get("cube");
 ```
 
 All keys of the available shapes are available as constants in the `ShapeIds` interface. It's best practice to use these constants to retrieve the shapes from the registry instead of using the name.
 
-```
+```java
 Shape cube = shapeRegistry.get(ShapeIds.CUBE);
 Shape pyramid = shapeRegistry.get(ShapeIds.PYRAMID);
 ```
@@ -110,13 +110,13 @@ When registering a block type, the TypeRegistry will create a new material insta
 
 The TypeRegistry can be retrieved from the `BlocksConfig` instance:
 
-```
+```java
 TypeRegistry typeRegistry = BlocksConfig.getInstance().getTypeRegistry();
 ```
 
 Registering and retrieving types from the TypeRegistry is done with the name of the type and the associated material:
 
-```
+```java
 typeRegistry.register("grass", "Blocks/Materials/default-block.j3m");
 Material grassMaterial = typeRegistry.get("grass");
 ```
