@@ -2,7 +2,7 @@ The BlocksManager takes care of the hassle of managing the chunks. Loading of ch
 
 Creating the BlocksManager:
 
-```
+```java
 BlocksManager blocksManager = BlocksManager.builder()
         .cacheSize(500)
         .meshGenerationPoolSize(2)
@@ -28,7 +28,7 @@ BlocksManager settings:
 
 The BlocksManager needs to be initialized before it can be used and should always be cleaned up to properly shutdown the worker thread pools. When using the BlocksManager, the `update()` method should be called at regular intervals. It is a good practice to handle the lifecycle of the BlocksManager in the `BlocksManagerState` so the jMonkeyEngine state manager takes care of the lifecycle for you.
 
-```
+```java
 BlocksManagerState blocksManagerState = new BlocksManagerState(blocksManager);
 stateManager.attach(blocksManagerState);
 ```
