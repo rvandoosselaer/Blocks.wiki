@@ -23,7 +23,7 @@ Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bint
 
 Gradle example:
 
-```
+```groovy
 repositories {
     maven {
         url  'https://dl.bintray.com/remyvd/rvandoosselaer' 
@@ -38,14 +38,14 @@ dependencies {
 ### 1. Initialize Blocks
 Before we can use Blocks, we should initialize it first. This can be done with a single line of code:
 
-```
+```java
 BlocksConfig.initialize(assetManager);
 ```
 
 ### 2. Add a block
 As said before, blocks are arranged in chunks. The default size of a chunk is 32x32x32 blocks. So let's create a chunk and add a block to it.
 
-```
+```java
 Chunk chunk = Chunk.createAt(new Vec3i(0, 0, 0));
 
 BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
@@ -58,7 +58,7 @@ The above code creates an empty Chunk at the center (0, 0, 0) coordinate. The gr
 ### 3. Generate the node of the chunk and render it
 Now that we have placed a block in the chunk, we can generate the mesh of the chunk and render it.
 
-```
+```java
 ChunkMeshGenerator meshGenerator = BlocksConfig.getInstance().getChunkMeshGenerator();
 chunk.createNode(meshGenerator);
 
@@ -77,7 +77,7 @@ Congratulations, you just created and showed your first block to the world!
 > Blocks can take care of this process for you. See the examples and [BlocksManager](BlocksManager) and [Pager](Pager) pages for more information.
 
 **full source code:**
-```
+```java
 public class BlockTest extends SimpleApplication {
 
     public static void main(String[] args) {
