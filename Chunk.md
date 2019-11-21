@@ -6,7 +6,7 @@ The size of chunk can be changed using the [BlocksConfig](BlocksConfig) object.
 
 Blocks can be added, removed and fetched from a chunk. The first block of a default size chunk is at (0, 0, 0) and the last block of a default size chunk is at (31, 31, 31).
 
-```
+```java
 chunk.addBlock(0, 0, 0, grassBlock);
 Block grassBlock = chunk.getBlock(0, 0, 0);
 chunk.removeBlock(0, 0, 0);
