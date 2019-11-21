@@ -2,7 +2,7 @@ This is the main configuration object of Blocks.
 
 When Blocks is used, it should be properly setup using:
 
-```
+```java
 BlocksConfig.initialize(assetManager);
 ```
 
