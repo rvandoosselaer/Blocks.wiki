@@ -47,6 +47,13 @@ blockRegistry.register(grassBlock);
 Block dirtBlock = blockRegistry.get("dirt");
 ```
 
+All keys of the default available blocks are available as constants in the `BlockIds` interface. It's best practice to use these constants to retrieve the blocks from the registry instead of using the name.
+
+```
+Block oakLog = blockRegistry.get(BlockIds.OAK_LOG);
+Block grassBlock = blockRegistry.get(BlockIds.GRASS);
+```
+
 See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/BlockRegistry.html)
 
 ## Default blocks
@@ -55,35 +62,7 @@ An overview of the available blocks:
 
 | Name | Shape | Type |
 | --- | --- | --- |
-| dirt | cube | dirt |
-| grass | cube | grass |
-| oak | cube | oak |
-| sand | cube | sand |
-| stone | cube | stone |
-| stonebrick | cube | stonebrick |
-| water | cube | water |
-| water-still | cube | water-still |
-| double-dirt-slab | double-slab | dirt |
-| double-grass-slab | double-slab | grass |
-| double-oak-slab | double-slab | oak |
-| double-sand-slab | double-slab | sand |
-| double-stone-slab | double-slab | stone |
-| double-stonebrick-slab | double-slab | stonebrick |
-| stonebrick-merlon | pyramid | stonebrick |
-| dirt-slab | slab | dirt |
-| grass-slab | slab | grass |
-| oak-slab | slab | oak |
-| sand-slab | slab | sand |
-| stone-slab | slab | stone |
-| stonebrick-slab | slab | stonebrick |
-| stone-stair-back | stair-back | stone |
-| stone-stair-front | stair-front | stone |
-| stone-stair-left | stair-left | stone |
-| stone-stair-right | stair-right | stone |
-| stonebrick-wedge-back | wedge-back | stonebrick |
-| stonebrick-wedge-front | wedge-front | stonebrick |
-| stonebrick-wedge-left | wedge-left | stonebrick |
-| stonebrick-wedge-right | wedge-right | stonebrick |
+| todo | todo | todo |
 
 ## Shape
 
@@ -104,6 +83,13 @@ shapeRegistry.register("cube", new Cube());
 Shape cubeShape = shapeRegistry.get("cube");
 ```
 
+All keys of the available shapes are available as constants in the `ShapeIds` interface. It's best practice to use these constants to retrieve the shapes from the registry instead of using the name.
+
+```
+Shape cube = shapeRegistry.get(ShapeIds.CUBE);
+Shape pyramid = shapeRegistry.get(ShapeIds.PYRAMID);
+```
+
 See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
 
 ## Default shapes
@@ -112,18 +98,7 @@ An overview of the available shapes:
 
 | Shape |
 | --- |
-| cube |
-| double-slab |
-| pyramid |
-| slab |
-| stair-back |
-| stair-front |
-| stair-left |
-| stair-right |
-| wedge-back |
-| wedge-front |
-| wedge-left |
-| wedge-right |
+| todo |
 
 ## Type
 
@@ -146,6 +121,8 @@ typeRegistry.register("grass", "Blocks/Materials/default-block.j3m");
 Material grassMaterial = typeRegistry.get("grass");
 ```
 
+All keys of the default available types are available as constants in the `TypeIds` interface. It's best practice to use these constants to retrieve the types from the registry instead of using the name.
+
 > 💡 For creating new types, or changing textures see [Theming](Theming)
 
 See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
@@ -155,11 +132,4 @@ An overview of the available types:
 
 | type |
 | --- |
-| dirt |
-| grass |
-| oak |
-| sand |
-| stone |
-| stonebrick |
-| water |
-| water-still |
+| todo |
