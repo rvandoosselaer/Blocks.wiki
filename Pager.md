@@ -2,7 +2,7 @@ Using the Pager base class, Blocks has the ability to load and unload chunks aro
 
 The size of the grids that the Pager will use is set in the `BlocksConfig` object:
 
-```
+```java
 BlocksConfig.getInstance().setGridSize(new Vec3i(5, 5, 5));
 BlocksConfig.getInstance().setPhysicsGridSize(new Vec3i(3, 3, 3));
 ```
@@ -11,7 +11,7 @@ The above code will let the ChunkPager page 2 chunks around the current chunk of
 
 The world location of the player should be set and updated using the `setLocation(Vector3f location)` method on the Pager class. This way the Pager can calculate the current center chunk and correctly 'page' the surrounding chunks:
 
-```
+```java
 ChunkPagerState chunkPager = stateManager.getState(ChunkPagerState.class);
 chunkPager.setLocation(new Vector3f(player.getWorldTranslation()));
 ```
