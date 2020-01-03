@@ -49,7 +49,7 @@ As said before, blocks are arranged in chunks. The default size of a chunk is 32
 Chunk chunk = Chunk.createAt(new Vec3i(0, 0, 0));
 
 BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
-Block grass = blockRegistry.get(Block.GRASS);
+Block grass = blockRegistry.get(BlockIds.GRASS);
 chunk.addBlock(0, 0, 0, grass);
 ```
 
@@ -74,7 +74,7 @@ The above code generates the mesh of the chunk and attaches it to the rootnode.
 Congratulations, you just created and showed your first block to the world!
 
 > 💡 In most use cases however, you don't want the hassle of managing the blocks and chunks yourself. Or doing calculations to know in what chunk a block resides.
-> Blocks can take care of this process for you. See the examples and [BlocksManager](BlocksManager) and [Pager](Pager) pages for more information.
+> Blocks can take care of this process for you. See the examples and [ChunkManager](ChunkManager) and [Pager](Pager) pages for more information.
 
 **full source code:**
 ```java
@@ -92,7 +92,7 @@ public class BlockTest extends SimpleApplication {
         Chunk chunk = Chunk.createAt(new Vec3i(0, 0, 0));
 
         BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
-        Block grass = blockRegistry.get(Block.GRASS);
+        Block grass = blockRegistry.get(BlockIds.GRASS);
         chunk.addBlock(0, 0 ,0, grass);
 
         ChunkMeshGenerator meshGenerator = BlocksConfig.getInstance().getChunkMeshGenerator();
