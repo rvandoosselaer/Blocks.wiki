@@ -42,4 +42,25 @@ You can also add a block from any Vector3f location using the ChunkManager. Base
 
 ```java
 chunkManager.addBlock(new Vector3f(0.1f, 1.3f, 2f), block);
-``
+```
+
+## How can I remove a block from a chunk
+
+Same as adding a block, you can directly remove a block from a specific position inside a chunk:
+
+```java
+Block removedBlock = chunk.removeBlock(0, 0, 0);
+```
+
+You can also remove a block from any Vector3f location using the ChunkManager. Based on the Vector3f location, the ChunkManager will calculate the chunk and position inside the chunk of the block to remove:
+
+```java
+chunkManager.removeBlock(new Vector3f(0.1f, 1.3f, 2f));
+```
+
+## How can I change a block in a chunk
+
+You can just add the block inside the chunk, the previous block at that location is overwritten:
+```java
+Block oldBlock = chunk.addBlock(0, 0, 0, newBlock);
+```
