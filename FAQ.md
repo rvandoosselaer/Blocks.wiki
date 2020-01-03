@@ -64,3 +64,9 @@ You can just add the block inside the chunk, the previous block at that location
 ```java
 Block oldBlock = chunk.addBlock(0, 0, 0, newBlock);
 ```
+
+You can also change a block at any Vector3f location using the ChunkManager. Based on the Vector3f location, the ChunkManager will calculate the chunk and position inside the chunk to add the block to:
+
+```java
+chunkManager.addBlock(new Vector3f(0.1f, 1.3f, 2f), block);
+```
