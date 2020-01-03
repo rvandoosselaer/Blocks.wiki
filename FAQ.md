@@ -1,3 +1,5 @@
+This section is a summary of the most asked questions about Blocks. When the answer to your question isn't in this list, you can [create an issue](https://github.com/rvandoosselaer/Blocks/issues/new) for it, or [ask it on the forum](https://hub.jmonkeyengine.org/t/blocks/42465/35).
+
 ## How to use Bullet instead of Minie as physics library
 
 Blocks uses and prefers the Minie physics library, but it can be swapped out in favour of bullet or jbullet.
