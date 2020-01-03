@@ -5,7 +5,7 @@
   * [Type](Block#Type)
 * [Chunk](Chunk)
 * [BlocksConfig](BlocksConfig)
-* [BlocksManager](BlocksManager)
+* [ChunkManager](ChunkManager)
 * [Pager](Pager)
   * [ChunkPager](Pager#ChunkPager)
   * [PhysicsChunkPager](Pager#PhysicsChunkPager)
