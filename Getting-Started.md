@@ -15,7 +15,7 @@ The library is available on [bintray](https://bintray.com/remyvd/rvandoosselaer/
 
 * group: `com.rvandoosselaer`
 * artifact: `blocks`
-* version: `1.2.0`
+* version: `1.2.1`
 
 Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) pages for available versions.
 
