@@ -19,9 +19,9 @@ Creating a block:
 
 ```java
 Block grassBlock = Block.builder()
-                .name("grass")
-                .shape("cube")
-                .type("grass")
+                .name(BlockIds.GRASS)
+                .shape(ShapeIds.CUBE)
+                .type(TypeIds.GRASS)
                 .usingMultipleImages(true)
                 .transparent(false)
                 .solid(true)
@@ -44,7 +44,7 @@ Registering and retrieving blocks from the BlockRegistry is done with the name o
 
 ```java
 blockRegistry.register(grassBlock);
-Block dirtBlock = blockRegistry.get("dirt");
+Block dirtBlock = blockRegistry.get(BlockIds.DIRT);
 ```
 
 All keys of the default available blocks are available as constants in the `BlockIds` interface. It's best practice to use these constants to retrieve the blocks from the registry instead of using the name.
