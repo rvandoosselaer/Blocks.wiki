@@ -1,4 +1,61 @@
-In Blocks it's easy to change the default textures of the block elements, by simply creating a new theme and linking to a directory with textures.
+In Blocks it's easy to change the default textures of the block elements. You can either overwrite the material of an existing type or you can create a theme that links to a directory with textures or material files.
+
+As an example we'll be changing the default grass texture in 3 different ways.
+
+## Overriding the grass material
+
+The easiest way of changing the look and feel of a block is by simply overriding the material of that type.
+
+```java
+Material myGrassMaterial = new Material(assetManager, "Common/MatDefs/Misc/Unshaded.j3md");
+myGrassMaterial.setColor("Color", ColorRGBA.Green);
+
+TypeRegistry typeRegistry = BlocksConfig.getInstance().getTypeRegistry();
+typeRegistry.register(TypeIds.GRASS, myGrassMaterial);
+```
+
+result:
+
+![](https://i.imgur.com/PpIaujy.png)
+
+**full source code:**
+```java
+public class BlocksThemeTest extends SimpleApplication {
+
+    public static void main(String[] args) {
+        BlocksThemeTest blocksThemeTest = new BlocksThemeTest();
+        blocksThemeTest.start();
+    }
+
+    @Override
+    public void simpleInitApp() {
+        BlocksConfig.initialize(assetManager);
+
+        Material myGrassMaterial = new Material(assetManager, "Common/MatDefs/Misc/Unshaded.j3md");
+        myGrassMaterial.setColor("Color", ColorRGBA.Green);
+
+        TypeRegistry typeRegistry = BlocksConfig.getInstance().getTypeRegistry();
+        typeRegistry.register(TypeIds.GRASS, myGrassMaterial);
+
+        BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
+
+        Chunk chunk = Chunk.createAt(new Vec3i());
+        chunk.addBlock(0, 0, 0, blockRegistry.get(BlockIds.GRASS));
+
+        chunk.update();
+        chunk.createNode(BlocksConfig.getInstance().getChunkMeshGenerator());
+
+        rootNode.attachChild(chunk.getNode());
+    }
+
+}
+```
+
+## Using a material in a theme
+
+## Using textures in a theme
+
+## Legacy 
 
 As an example we'll be changing the default grass texture with this one:
 
