@@ -58,11 +58,7 @@ See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoos
 
 ## Default blocks
 
-An overview of the available blocks:
-
-| Name | Shape | Type |
-| --- | --- | --- |
-| todo | todo | todo |
+For an overview of all the available blocks, see [BlockIds](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/BlockIds.html)
 
 ## Shape
 
@@ -79,8 +75,8 @@ ShapeRegistry shapeRegistry = BlocksConfig.getInstance().getShapeRegistry();
 Registering and retrieving shapes from the ShapeRegistry is done with the name of the shape and the associated shape implementation:
 
 ```java
-shapeRegistry.register("cube", new Cube());
-Shape cubeShape = shapeRegistry.get("cube");
+shapeRegistry.register(ShapeIds.CUBE, new Cube());
+Shape cubeShape = shapeRegistry.get(ShapeIds.CUBE);
 ```
 
 All keys of the available shapes are available as constants in the `ShapeIds` interface. It's best practice to use these constants to retrieve the shapes from the registry instead of using the name.
@@ -90,15 +86,11 @@ Shape cube = shapeRegistry.get(ShapeIds.CUBE);
 Shape pyramid = shapeRegistry.get(ShapeIds.PYRAMID);
 ```
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
 
 ## Default shapes
 
-An overview of the available shapes:
-
-| Shape |
-| --- |
-| todo |
+For an overview of all the available shapes, see [ShapeIds](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/ShapeIds.html)
 
 ## Type
 
@@ -106,30 +98,25 @@ The type of the block defines how the block should look like. Same as with the b
 
 To keep track of all the different type instances, the `TypeRegistry` is used. When initialising the Blocks framework the TypeRegistry is created and filled with the default block types.
 
-When registering a block type, the TypeRegistry will create a new material instance from the material file and load the appropriate textures in the material.
-
 The TypeRegistry can be retrieved from the `BlocksConfig` instance:
 
 ```java
 TypeRegistry typeRegistry = BlocksConfig.getInstance().getTypeRegistry();
 ```
 
-Registering and retrieving types from the TypeRegistry is done with the name of the type and the associated material:
+Registering and retrieving types from the TypeRegistry is done with the name of the type and the material:
 
 ```java
-typeRegistry.register("grass", "Blocks/Materials/default-block.j3m");
-Material grassMaterial = typeRegistry.get("grass");
+typeRegistry.register(TypeIds.GRASS, assetManager.loadMaterial("/path/to/my/material.j3m"));
+Material myGrassMaterial = typeRegistry.get(TypeIds.GRASS);
 ```
 
 All keys of the default available types are available as constants in the `TypeIds` interface. It's best practice to use these constants to retrieve the types from the registry instead of using the name.
 
 > 💡 For creating new types, or changing textures see [Theming](Theming)
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
 
 ## Default types
-An overview of the available types:
 
-| type |
-| --- |
-| todo |
+For an overview of all the available types, see [TypeIds](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/TypeIds.html)
