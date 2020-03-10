@@ -134,9 +134,13 @@ grass_bottom.png:
 
 ---
 
-result:
+The above examples will result in these 3 blocks:
 
 ![](https://i.imgur.com/BUu5JBp.png)
+
+Note that all the logic is handled in the `TypeRegistry`. The only thing you need to do is create and set a theme!
+
+> 💡 When you run your application and don't see the expected result, or a block still has the default texture, it will probably mean that the `TypeRegistry` couldn't locate some of the files. Turn on the logging and check the log of the application for more clues. The `TypeRegistry` creates a log entry for all actions it performs.
 
 ---
 
