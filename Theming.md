@@ -1,6 +1,6 @@
 In Blocks it's easy to change the default textures of the blocks. You can either overwrite the material of an existing type or you can create a theme that links to a directory with textures or material files.
 
-As an example we'll be changing the default grass texture in 3 different ways.
+There are 2 options to change the look and feel of a block.
 
 ## Overriding the grass material
 
@@ -17,6 +17,8 @@ typeRegistry.register(TypeIds.GRASS, myGrassMaterial);
 result:
 
 ![](https://i.imgur.com/PpIaujy.png)
+
+---
 
 **full source code:**
 ```java
@@ -51,19 +53,15 @@ public class BlocksThemeTest extends SimpleApplication {
 }
 ```
 
-## Using a material in a theme
+## Using a theme
 
-## Using textures in a theme
+When you want to change the look and feel of multiple blocks, it's probably easier to use a theme to bundle the materials and/or textures of your blocks.
 
-## Legacy 
+A theme can contain a material file for a type, the texture of a type or even different textures of a type.
 
-As an example we'll be changing the default grass texture with this one:
+In the following example we create a theme and change the look and feel of 3 blocks in different ways.
 
-![](https://i.imgur.com/tGinqY0.png)
-
-> 💡 When using the `Cube` shape, you can use 3 images in the texture. The top, side and bottom images are all in the same texture file. The UV mapping is done so the top part of the texture is used for the top face of the cube, the middle part of the texture is used for the front, left, right and back faces of the cube, the bottom part of the texture is used for the bottom face of the cube.
-
-The next step is to create a theme, and set it on the `TypeRegistry`. When creating a theme, give it a name and the folder where the textures are located.
+The first step is to create a theme and set it on the `TypeRegistry`. When creating a theme, give it a name and the folder where the files are located.
 
 ```java
 BlocksTheme myNewTheme = BlocksTheme.builder()
@@ -77,34 +75,72 @@ typeRegistry.setTheme(myNewTheme);
 
 > ❗️ Make sure the asset manager can access the path where the textures are located!
 
-The textures that are loaded into the material are retrieved from the name of the type used when registering the type to the TypeRegistry. In this case, we want to change the textures of the `grass` type. The TypeRegistry will try to load the following 3 textures from the given theme path:
-* grass.png (diffuse image)
-* grass-normal.png (optional normal map image)
-* grass-parallax.png (optional displacement or parallax map image)
+The files that are loaded by the `TypeRegistry` are retrieved from the folder of the theme based on the name of the type.
 
-> 💡 When creating a new theme, it is not necessary to supply textures for all available types. When a texture for a type can not be found in your theme, the default texture will be used. This way you can easily overwrite one or more textures of a block.
+### Material file
 
-The `normal` and `parallax` textures are optional.
+You can place a material file in the theme folder. The `TypeRegistry` will locate the material file associated with the type and register it. When the type of the block is `dirt`, the file `dirt.j3m` will be loaded in the theme folder. Type names can be found in the [TypeIds](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/TypeIds.html) interface.
 
-> ❗️ Make sure that the name of the type complies with the filename of the texture. The name of all available types can be found as constants in the `TypeIds` interface. E.g. the filenames of the textures for the type `TypeIds.PALM_TREE_PLANKS` with name 'palm_tree_planks' should be: `palm_tree_planks.png`, `palm_tree_planks-normal.png` and `palm_tree_planks-parallax.png`. If the filenames don't match the TypeRegistry will not be able to load the textures.
+Create the material file in the `my-awesome-theme` folder that should be used for the `dirt` block.
 
-Place the new textures of the block in the folder of the theme:
+dirt.j3m:
+```
+Material dirt : Common/MatDefs/Misc/Unshaded.j3md {
 
-```bash
-$ cd /Users/rvandoosselaer/.blocks/my-awesome-theme
-$ ls -l
-grass.png
+    MaterialParameters {
+        Color: 0.25 0.16 0.10 1.0
+    }
+
+}
 ```
 
-When the chunk is rendered, the new textures will be used.
+### Combined texture
 
-![](https://i.imgur.com/SLHv9SS.png)
+When a material file couldn't be found for a type, the `TypeRegistry` will look for textures associated with the type and register them using the default block material. When the type of the block is `oak`, the textures `oak.png`, `oak-normal.png` and `oak-parallax.png` will be used in the material. The normal and parallax textures are optional.
 
-> 💡 When you notice that a block still has the default texture, it will probably mean that the TypeRegistry couldn't locate the supplied texture. Check the log of the application for more clues as a warning is written to the log for all textures that couldn't be located.
+If the block should use different images for the top, side and bottom faces, the images should be combined in the same texture file using an image editor.
+
+> 💡 Depending on the shape, you can use 3 images in the texture. The top, side and bottom images are all in the same texture file. The UV mapping is done so the top part of the texture is used for the top face of the cube, the middle part of the texture is used for the front, left, right and back faces of the cube, the bottom part of the texture is used for the bottom face of the cube.
+
+In the `my-awesome-theme` folder we place the texture that should be used for the `oak` block.
+
+oak.png:
+
+![](https://i.imgur.com/YKyrczr.png)
+
+### Different images for a texture
+
+The `TypeRegistry` can combine a texture so you don't need to use an image editor to combine the top image, side image and bottom image into one texture.
+When a material file and the texture couldn't be found for a type, the `TypeRegistry` will look for images it can combine into a texture and register them using the default block material.
+
+> ❗️ The images should have exactly the same size and colorspace!
+
+If you want to use different images for the block that uses the `grass` type, the image names should be: `grass_top.png`, `grass_side.png` and `grass_bottom.png`.
+This will also work for the optional normal and parallax textures. Those filenames should be: `grass_top-normal.png`, `grass_side-normal.png`, `grass_bottom-normal.png`, `grass_top-parallax.png`, `grass_side-parallax.png` and `grass_bottom-parallax.png`.
+
+In the `my-awesome-theme` folder we place the images that should be used for the `grass` block.
+
+grass_top.png:
+
+![](https://i.imgur.com/W20PO5P.png)
+
+grass_side.png:
+
+![](https://i.imgur.com/C22sgQG.png)
+
+grass_bottom.png:
+
+![](https://i.imgur.com/Vj7sU8N.png)
 
 ---
 
-**Full source code:**
+result:
+
+![](https://i.imgur.com/BUu5JBp.png)
+
+---
+
+**full source code:**
 ```java
 public class BlocksThemeTest extends SimpleApplication {
 
@@ -116,7 +152,7 @@ public class BlocksThemeTest extends SimpleApplication {
     @Override
     public void simpleInitApp() {
         BlocksConfig.initialize(assetManager);
-
+        
         assetManager.registerLocator("/Users/rvandoosselaer/.blocks", FileLocator.class);
 
         BlocksTheme myNewTheme = BlocksTheme.builder()
@@ -130,9 +166,11 @@ public class BlocksThemeTest extends SimpleApplication {
         BlockRegistry blockRegistry = BlocksConfig.getInstance().getBlockRegistry();
 
         Chunk chunk = Chunk.createAt(new Vec3i());
-        chunk.addBlock(0, 0, 0, blockRegistry.get("grass"));
+        chunk.addBlock(0, 0, 0, blockRegistry.get(BlockIds.DIRT));
+        chunk.addBlock(2, 0, 0, blockRegistry.get(BlockIds.OAK_LOG));
+        chunk.addBlock(4, 0, 0, blockRegistry.get(BlockIds.GRASS));
 
-        chunk.createNode(BlocksConfig.getInstance().getMeshGenerationStrategy());
+        chunk.createNode(BlocksConfig.getInstance().getChunkMeshGenerator());
 
         rootNode.attachChild(chunk.getNode());
 
@@ -141,4 +179,15 @@ public class BlocksThemeTest extends SimpleApplication {
     }
 
 }
+```
+
+Theme folder:
+```bash
+$ cd /Users/rvandoosselaer/.blocks
+$ ls -l
+dirt.j3m
+grass_bottom.png
+grass_side.png
+grass_top.png
+oak.png
 ```
