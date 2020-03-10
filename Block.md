@@ -56,7 +56,7 @@ Block grassBlock = blockRegistry.get(BlockIds.GRASS);
 
 See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/BlockRegistry.html)
 
-## Default blocks
+### Default blocks
 
 For an overview of all the available blocks, see [BlockIds](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/BlockIds.html)
 
@@ -88,7 +88,7 @@ Shape pyramid = shapeRegistry.get(ShapeIds.PYRAMID);
 
 See [javadoc](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/ShapeRegistry.html)
 
-## Default shapes
+### Default shapes
 
 For an overview of all the available shapes, see [ShapeIds](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/ShapeIds.html)
 
@@ -117,6 +117,6 @@ All keys of the default available types are available as constants in the `TypeI
 
 See [javadoc](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/TypeRegistry.html)
 
-## Default types
+### Default types
 
 For an overview of all the available types, see [TypeIds](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/TypeIds.html)
