@@ -1,6 +1,6 @@
 A `Block` is the basic building element of Blocks. The parameters specify the shape of the block, the look and feel and even the interactions with the physics engine.
 
-See [javadoc](https://rvandoosselaer.github.io/Blocks/1.0.0/javadoc/com/rvandoosselaer/blocks/Block.html)
+See [javadoc](https://rvandoosselaer.github.io/Blocks/1.4.0/javadoc/com/rvandoosselaer/blocks/Block.html)
 
 ## Paramaters
 
