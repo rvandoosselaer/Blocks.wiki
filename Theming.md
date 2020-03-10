@@ -1,4 +1,4 @@
-In Blocks it's easy to change the default textures of the block elements. You can either overwrite the material of an existing type or you can create a theme that links to a directory with textures or material files.
+In Blocks it's easy to change the default textures of the blocks. You can either overwrite the material of an existing type or you can create a theme that links to a directory with textures or material files.
 
 As an example we'll be changing the default grass texture in 3 different ways.
 
