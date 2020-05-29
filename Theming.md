@@ -96,15 +96,15 @@ Material dirt : Common/MatDefs/Misc/Unshaded.j3md {
 
 ### Combined texture
 
-When a material file couldn't be found for a type, the `TypeRegistry` will look for textures associated with the type and register them using the default block material. When the type of the block is `oak`, the textures `oak.png`, `oak-normal.png` and `oak-parallax.png` will be used in the material. The normal and parallax textures are optional.
+When a material file couldn't be found for a type, the `TypeRegistry` will look for textures associated with the type and register them using the default block material. When the type of the block is `oak_log`, the textures `oak_log.png`, `oak_log-normal.png` and `oak_log-parallax.png` will be used in the material. The normal and parallax textures are optional.
 
 If the block should use different images for the top, side and bottom faces, the images should be combined in the same texture file using an image editor.
 
 > 💡 Depending on the shape, you can use 3 images in the texture. The top, side and bottom images are all in the same texture file. The UV mapping is done so the top part of the texture is used for the top face of the cube, the middle part of the texture is used for the front, left, right and back faces of the cube, the bottom part of the texture is used for the bottom face of the cube.
 
-In the `my-awesome-theme` folder we place the texture that should be used for the `oak` block.
+In the `my-awesome-theme` folder we place the texture that should be used for the `oak_log` block.
 
-oak.png:
+oak_log.png:
 
 ![](https://i.imgur.com/YKyrczr.png)
 
@@ -193,5 +193,5 @@ dirt.j3m
 grass_bottom.png
 grass_side.png
 grass_top.png
-oak.png
+oak_log.png
 ```
