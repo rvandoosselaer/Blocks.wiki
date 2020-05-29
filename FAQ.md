@@ -75,4 +75,4 @@ chunkManager.addBlock(new Vector3f(0.1f, 1.3f, 2f), block);
 
 ## How can I create a custom shape for a block
 
-There is not yet a wiki page for this, but I wrote a rather detailed forum post about it: https://hub.jmonkeyengine.org/t/blocks/42465/61
+There is not yet a wiki page for this, but I wrote a rather detailed [forum post](https://hub.jmonkeyengine.org/t/blocks/42465/61?u=remy_vd) about it on the [jMonkeyEngine forum](https://hub.jmonkeyengine.org/).
