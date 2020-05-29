@@ -187,7 +187,7 @@ public class BlocksThemeTest extends SimpleApplication {
 
 Theme folder:
 ```bash
-$ cd /Users/rvandoosselaer/.blocks
+$ cd /Users/rvandoosselaer/.blocks/my-awesome-theme
 $ ls -l
 dirt.j3m
 grass_bottom.png
