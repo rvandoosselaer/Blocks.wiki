@@ -15,7 +15,7 @@ The library is available on [bintray](https://bintray.com/remyvd/rvandoosselaer/
 
 * group: `com.rvandoosselaer`
 * artifact: `blocks`
-* version: `1.5.1`
+* version: `1.6.0`
 
 Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) pages for available versions.
 
@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    compile 'com.rvandoosselaer:blocks:1.5.1'
+    compile 'com.rvandoosselaer:blocks:1.6.0'
 }
 ```
 
