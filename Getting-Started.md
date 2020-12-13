@@ -7,15 +7,15 @@ The Blocks framework tries to facilitate this process as much as possible.
 
 ## Let's draw a block
 
-The library is available on [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) and can be included in your build tool.
+The library is available on [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) and is included in jcenter.
 
-**Step 1.** Add the repository `https://dl.bintray.com/remyvd/rvandoosselaer` to the list of repositories.
+**Step 1.** Add the jcenter repository to the list of repositories.
 
 **Step 2.** Add the dependency information:
 
 * group: `com.rvandoosselaer`
 * artifact: `blocks`
-* version: `1.6.3`
+* version: `1.6.4`
 
 Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) pages for available versions.
 
@@ -25,13 +25,11 @@ Gradle example:
 
 ```groovy
 repositories {
-    maven {
-        url  'https://dl.bintray.com/remyvd/rvandoosselaer' 
-    }
+    jcenter()
 }
 
 dependencies {
-    compile 'com.rvandoosselaer:blocks:1.6.3'
+    implementation 'com.rvandoosselaer:blocks:1.6.4'
 }
 ```
 
