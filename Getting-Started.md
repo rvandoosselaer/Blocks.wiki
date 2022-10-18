@@ -21,7 +21,7 @@ repositories {
 
 * group: `com.rvandoosselaer`
 * artifact: `blocks`
-* version: `1.6.5`
+* version: `1.7.0`
 
 Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://jitpack.io/#rvandoosselaer/blocks) pages for available versions.
 
@@ -35,7 +35,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.rvandoosselaer:blocks:1.6.5'
+    implementation 'com.rvandoosselaer:blocks:1.7.0'
 }
 ```
 
