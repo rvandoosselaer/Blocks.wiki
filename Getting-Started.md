@@ -7,17 +7,23 @@ The Blocks framework tries to facilitate this process as much as possible.
 
 ## Let's draw a block
 
-The library is available on [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) and is included in jcenter.
+The library is available on [jitpack.io](https://jitpack.io/#rvandoosselaer/blocks) and is included in jcenter.
 
-**Step 1.** Add the jcenter repository to the list of repositories.
+**Step 1.** Add the jitpack.io repository to the list of repositories.
+
+```groovy
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+```
 
 **Step 2.** Add the dependency information:
 
 * group: `com.rvandoosselaer`
 * artifact: `blocks`
-* version: `1.6.4`
+* version: `1.6.5`
 
-Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://bintray.com/remyvd/rvandoosselaer/blocks) pages for available versions.
+Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://jitpack.io/#rvandoosselaer/blocks) pages for available versions.
 
 **Step 3.** That's it!
 
@@ -25,11 +31,11 @@ Gradle example:
 
 ```groovy
 repositories {
-    jcenter()
+    maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-    implementation 'com.rvandoosselaer:blocks:1.6.4'
+    implementation 'com.rvandoosselaer:blocks:1.6.5'
 }
 ```
 
