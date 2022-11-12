@@ -7,7 +7,7 @@ The Blocks framework tries to facilitate this process as much as possible.
 
 ## Let's draw a block
 
-The library is available on [jitpack.io](https://jitpack.io/#rvandoosselaer/blocks) and is included in jcenter.
+The library is available on [jitpack.io](https://jitpack.io/#rvandoosselaer/blocks).
 
 **Step 1.** Add the jitpack.io repository to the list of repositories.
 
@@ -19,7 +19,7 @@ repositories {
 
 **Step 2.** Add the dependency information:
 
-* group: `com.rvandoosselaer`
+* group: `com.github.rvandoosselaer`
 * artifact: `blocks`
 * version: `1.7.0`
 
@@ -35,7 +35,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.rvandoosselaer:blocks:1.7.0'
+    implementation 'com.github.rvandoosselaer:blocks:1.7.0'
 }
 ```
 
