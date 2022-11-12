@@ -20,7 +20,7 @@ repositories {
 **Step 2.** Add the dependency information:
 
 * group: `com.github.rvandoosselaer`
-* artifact: `blocks`
+* artifact: `Blocks`
 * version: `1.7.1`
 
 Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [jitpack](https://jitpack.io/#rvandoosselaer/blocks) pages for available versions.
@@ -35,7 +35,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.rvandoosselaer:blocks:1.7.1'
+    implementation 'com.github.rvandoosselaer:Blocks:v1.7.1'
 }
 ```
 
