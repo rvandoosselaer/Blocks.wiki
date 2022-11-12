@@ -23,7 +23,7 @@ repositories {
 * artifact: `blocks`
 * version: `1.7.1`
 
-Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [bintray](https://jitpack.io/#rvandoosselaer/blocks) pages for available versions.
+Check the [releases](https://github.com/rvandoosselaer/Blocks/releases) or [jitpack](https://jitpack.io/#rvandoosselaer/blocks) pages for available versions.
 
 **Step 3.** That's it!
 
